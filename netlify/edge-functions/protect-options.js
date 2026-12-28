@@ -12,6 +12,8 @@ export default async (request, context) => {
   const url = new URL(request.url);
   const slug = (url.pathname.split("/")[2] || "").toLowerCase();
   if (!slug) return context.next();
+  // Unlisted client page: the secret URL is the access control.
+  if (slug === "abner-7d731412") return context.next();
 
   const varName = "PW_" + slug.replace(/[^a-z0-9]+/g, "_").toUpperCase();
   const expected = Netlify.env.get(varName);
